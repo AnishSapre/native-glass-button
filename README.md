@@ -1,8 +1,8 @@
 # native-glass-button
 
-[![npm](https://img.shields.io/npm/v/native-glass-button.svg)](https://www.npmjs.com/package/native-glass-button) [![license](https://img.shields.io/npm/l/native-glass-button.svg)](https://github.com/AnishSapre/native-glass-button/blob/main/LICENSE)
+[![npm](https://img.shields.io/npm/v/native-glass-button.svg)](https://www.npmjs.com/package/native-glass-button) [![license](https://img.shields.io/npm/l/native-glass-button.svg)](https://github.com/AnishSapre/native-glass-button/blob/main/LICENSE) [![React Native Directory](https://img.shields.io/badge/React_Native_Directory-listed-61dafb)](https://reactnative.directory/package/native-glass-button)
 
-**npm:** [native-glass-button](https://www.npmjs.com/package/native-glass-button) · **GitHub:** [AnishSapre/native-glass-button](https://github.com/AnishSapre/native-glass-button)
+**npm:** [native-glass-button](https://www.npmjs.com/package/native-glass-button) · **GitHub:** [AnishSapre/native-glass-button](https://github.com/AnishSapre/native-glass-button) · **React Native Directory:** [native-glass-button](https://reactnative.directory/package/native-glass-button)
 
 iOS 26 **liquid glass buttons** for React Native: a `UIButton` with Apple's glass
 (`UIButton.Configuration.glass()`) or prominent glass configuration, with optional native
