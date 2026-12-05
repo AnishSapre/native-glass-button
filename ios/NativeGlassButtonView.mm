@@ -81,6 +81,24 @@ static NSString *ToNSString(const std::string &value)
   } else if (tint) {
     config.baseForegroundColor = tint;
   }
+  // The iOS 26 glass configurations force their own content colour (baseForegroundColor and
+  // the colour transformers are both ignored), so a custom colour is baked into the content
+  // itself: an always-original tinted symbol and an attributed title.
+  UIColor *content = prominent ? foreground : tint;
+  if (content) {
+    if (symbol) {
+      UIImageSymbolConfiguration *symbolConfig =
+          [UIImageSymbolConfiguration configurationWithPointSize:17 weight:UIImageSymbolWeightSemibold];
+      config.image = [[UIImage systemImageNamed:symbol withConfiguration:symbolConfig]
+          imageWithTintColor:content
+               renderingMode:UIImageRenderingModeAlwaysOriginal];
+    }
+    if (config.title) {
+      config.attributedTitle = [[NSAttributedString alloc]
+          initWithString:config.title
+              attributes:@{NSForegroundColorAttributeName : content}];
+    }
+  }
   config.showsActivityIndicator = p.loading;
   _button.configuration = config;
   _button.enabled = !p.disabled;

@@ -12,15 +12,19 @@ menus (`UIMenu`). On earlier iOS it falls back to the plain / filled system styl
 
 - React Native 0.76+ with the **New Architecture** (Fabric). This is a Fabric component;
   it has no old-architecture (Paper) implementation.
-- **iOS only.** On Android the component renders nothing, so check `isAvailable` (or
-  `Platform.OS`) and render your own fallback there.
-- The liquid glass look needs **iOS 26+** (built with the iOS 26 SDK or later). On earlier
-  iOS you get the classic system look. `hasLiquidGlass` tells you which one is showing.
+- **iOS:** Apple's own control. The liquid glass look needs **iOS 26+** (built with the
+  iOS 26 SDK or later); on earlier iOS you get the classic system look.
+- **Android:** a hand-built liquid glass twin of the buttons, drawn by
+  [native-liquid-glass](https://github.com/AnishSapre/native-liquid-glass), which must be
+  installed in the app too. The full glass needs Android 13+ (API 33); Android 12 gets
+  blur without refraction and older versions a frosted look. It has a real per-frame cost
+  on Android: see that package's README for the efficient mode (`setGlassQuality`).
+- `hasLiquidGlass` tells you whether the full glass is showing.
 
 ## Install
 
 ```sh
-npm install native-glass-button
+npm install native-glass-button native-liquid-glass
 cd ios && pod install
 ```
 

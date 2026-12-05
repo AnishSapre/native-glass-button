@@ -1,7 +1,7 @@
 {
   "name": "native-glass-button",
-  "version": "0.1.1",
-  "description": "iOS 26 liquid glass buttons (UIButton glass configurations) for React Native, with optional native menus.",
+  "version": "0.2.0",
+  "description": "Liquid glass buttons for React Native: the real iOS 26 UIButton glass on iOS, and a hand-built liquid glass twin on Android. With optional glass menus.",
   "main": "src/index.ts",
   "react-native": "src/index.ts",
   "types": "src/index.ts",
@@ -9,8 +9,9 @@
   "files": [
     "src",
     "ios",
+    "android/build.gradle",
+    "android/src",
     "*.podspec",
-    "react-native.config.js",
     "README.md",
     "LICENSE"
   ],
@@ -24,7 +25,8 @@
     "button",
     "glass",
     "uimenu",
-    "menu"
+    "menu",
+    "android"
   ],
   "repository": {
     "type": "git",
@@ -38,7 +40,8 @@
   "license": "MIT",
   "peerDependencies": {
     "react": "*",
-    "react-native": ">=0.76.0"
+    "react-native": ">=0.76.0",
+    "native-liquid-glass": ">=0.1.0"
   },
   "codegenConfig": {
     "name": "NativeGlassButtonSpec",
@@ -48,6 +51,9 @@
       "componentProvider": {
         "NativeGlassButton": "NativeGlassButtonView"
       }
+    },
+    "android": {
+      "javaPackageName": "com.nativeglassbutton"
     }
   }
 }
